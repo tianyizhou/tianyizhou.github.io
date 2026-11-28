@@ -737,3 +737,35 @@ h2.section-title a {
   &:hover .profile-alt { opacity: 1; }
   &:hover figure { opacity: 0; }
 }
+
+/* ---- Animated background light (assets/js/bg-light.js) ---------------------- */
+#bg-light {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+footer .bg-light-picker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-left: 0.4rem;
+  vertical-align: baseline;
+  span { color: inherit !important; margin-right: 0.15rem; }
+  button {
+    font: inherit;
+    color: inherit !important;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0 0.4rem;
+    line-height: 1.5;
+    cursor: pointer;
+    &:hover { text-decoration: underline; }
+    &[aria-pressed="true"] { border-color: currentColor; }
+    &:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 1px; }
+  }
+}

@@ -132,3 +132,6 @@
     </progress>
   {% endif %}
 </header>
+{% if site.bg_light.enabled %}
+  <script defer data-bg-light src="{{ '/assets/js/bg-light.js' | relative_url }}" data-default="{{ site.bg_light.default | default: 'ship' }}" data-brightness="{{ site.bg_light.brightness | default: 90 }}" data-size="{{ site.bg_light.size | default: 60 }}"></script>
+{% endif %}
