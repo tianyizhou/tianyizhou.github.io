@@ -747,6 +747,7 @@ h2.section-title a {
   z-index: -1;
   pointer-events: none;
 }
+footer .bg-light-picker[hidden] { display: none; }
 footer .bg-light-picker {
   display: inline-flex;
   flex-wrap: wrap;

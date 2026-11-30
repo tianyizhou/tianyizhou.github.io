@@ -2,7 +2,7 @@
    A fixed canvas behind the page draws one moving light: a spaceship (default), a wizard's wand,
    a candle or a visitor's torch. It wanders on its own and drifts toward the pointer when the pointer
    moves ("hybrid" motion). Visitors pick the effect, or turn it off, in the footer; the choice is kept
-   in localStorage. Off for "reduce motion" users and on small touch screens.
+   in localStorage. Night (dark) theme only; off for "reduce motion" users and on small touch screens.
    Settings come from data-* attributes on the <script> tag (see _includes/header.liquid). */
 (function () {
   "use strict";
@@ -77,7 +77,7 @@
 
   var prev = 0, running = false;
   function frame(ms) {
-    if (fx === "off") { running = false; cx.clearRect(0, 0, W, H); return; }
+    if (fx === "off" || isDay()) { running = false; cx.clearRect(0, 0, W, H); return; }
     var now = ms / 1000, dt = Math.min(0.05, now - (prev || now)); prev = now;
     var wp = walkPos(now), active = now - ptr.last < 2.5;
     L.w += ((active ? 1 : 0) - L.w) * Math.min(1, dt * (active ? 2.5 : 0.6));
@@ -143,7 +143,7 @@
     requestAnimationFrame(frame);
   }
   function start() {
-    if (running || fx === "off" || reduce || small) return;
+    if (running || fx === "off" || reduce || small || isDay()) return;
     running = true; prev = 0; requestAnimationFrame(frame);
   }
 
@@ -171,6 +171,15 @@
       nextWaypoint(performance.now() / 1000); start();
     });
     foot.appendChild(box);
+    pickerBox = box; syncTheme();
+  }
+
+  // dark theme only: hide the picker and stop drawing in the light theme, resume on switching back
+  var pickerBox = null;
+  function syncTheme() {
+    var day = isDay();
+    if (pickerBox) pickerBox.hidden = day;
+    if (day) cx.clearRect(0, 0, W, H); else start();
   }
 
   function init() {
@@ -180,6 +189,7 @@
     addEventListener("pointerdown", onPtr, { passive: true });
     nextWaypoint(performance.now() / 1000);
     picker(); start();
+    new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

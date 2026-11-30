@@ -710,6 +710,7 @@ mapmyvisitors_id: ZC1W3FvBdYd1XagVFVBPRe6mKib4pKx_ch5ONyAn6rA
 
 # -----------------------------------------------------------------------------
 # Animated background light (assets/js/bg-light.js). Visitors can switch effect or turn it off in the footer.
+# Shown in the dark (night) theme only.
 # default: ship | wand | candle | torch | off;  brightness and size: 0-100
 # -----------------------------------------------------------------------------
 bg_light:
